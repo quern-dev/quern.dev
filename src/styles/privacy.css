@@ -1,0 +1,13 @@
+/* `.privacy.container` rather than `.privacy`: site.css sets `.container`'s
+   width and padding, and the two are not guaranteed to load in that order. */
+.privacy.container { max-width: 760px; padding-top: 48px; padding-bottom: 72px; }
+.privacy h1 { margin-bottom: 12px; }
+.privacy .lede { color: var(--muted); }
+.privacy section { margin-top: 36px; }
+.privacy h2 { font-size: 1.3rem; margin-bottom: 10px; }
+.privacy p, .privacy li { line-height: 1.6; }
+.privacy p + p, .privacy ul + p, .privacy ol + p, .privacy p + ul, .privacy p + ol { margin-top: 12px; }
+.privacy ul, .privacy ol { padding-left: 1.3em; }
+.privacy li + li { margin-top: 6px; }
+.privacy code { font-size: 0.9em; overflow-wrap: anywhere; }
+.privacy .updated { color: var(--muted); font-size: 0.9rem; }
