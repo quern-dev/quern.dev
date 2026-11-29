@@ -11,7 +11,7 @@ WebDriverAgent (WDA) is how Quern controls physical iOS devices — tapping butt
 
 **WDA on a simulator** is the way to see what XCUITest sees. The accessibility tree and XCUITest classify some elements differently — tab-bar items are `RadioButton` in one and `XCUIElementTypeButton` in the other — so if you are writing or debugging an XCUITest, run `start_driver` on the simulator. While WDA runs there, every read and action on that simulator goes through it, elements read from it carry `xcui_type`, and `backend` says `wda`; `stop_driver` switches it back. A simulator needs no signing team, no provisioning and no install: the first `start_driver` builds an unsigned simulator copy of WDA (about a minute), and later starts take a few seconds. Each simulator gets its own port from 8200–8299, and its own port for WDA's MJPEG video from 8300–8399, so no simulator's WDA takes 9100 (#445). Switching back costs about two seconds on the first read while the accessibility bridge recovers from WDA.
 
-**On physical devices**, Quern needs WDA. Your agent will set it up the first time you interact with a physical device. Here's what happens and what might require your input.
+**On physical devices before iOS 27**, Quern needs WDA. On iOS 27 and later it drives an iPhone without WDA by default, from the accessibility tree the phone sends over CoreDevice, and needs no Xcode; WDA is used there only when you set the phone to it, or for a call that asks for WDA's own read (`snapshot_depth`). Where WDA is needed, your agent will set it up the first time you interact with the device. Here's what happens and what might require your input.
 
 ## Setup
 
@@ -162,7 +162,7 @@ emailField.accessibilityIdentifier = "login-email-field"
 
 - **Don't present views over complex screens without truly replacing them.** If you push a simple modal over a complex screen (a list with hundreds of cells, a map view), the elements underneath still appear in the accessibility tree — even though the user can't see them. The agent sees a polluted tree full of irrelevant elements from the screen behind the modal, making it hard to find what's actually on screen. Use proper modal presentation (`.fullScreenCover` in SwiftUI, `modalPresentationStyle = .fullScreen` in UIKit) or remove the underlying view's accessibility when it's covered.
 
-- **Don't rely on complex custom gestures.** WDA supports tap, swipe, and long-press. No pinch-to-zoom, 3D touch, or custom multi-finger gestures. Provide alternative navigation paths if your app uses these.
+- **Don't rely on complex custom gestures.** quern's `gesture` tool sends pinch, rotate, two-finger pan, double tap and two-finger tap, but not 3D Touch or arbitrary multi-finger paths. Provide alternative navigation paths if your app relies on those.
 
 - **Don't make UI state depend on animations completing.** The agent can tap before an animation finishes. It uses `wait_for_element` to wait for targets to appear rather than guessing timing.
 
