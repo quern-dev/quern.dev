@@ -36,7 +36,7 @@
      "label": "Physical iPhone and iPad",
      "quern": [
       "y",
-      "iOS 27+: nothing installed by default (CoreDevice), WebDriverAgent optional; iOS 26 and earlier: WebDriverAgent"
+      "iOS 27+: nothing installed by default (CoreDevice), WebDriverAgent optional, over USB or Wi-Fi alone; iOS 26 and earlier: WebDriverAgent"
      ],
      "platforms": [
       "ios"
@@ -137,7 +137,7 @@
      "label": "Live device preview",
      "quern": [
       "y",
-      "Simulators and USB devices, up to 60 fps"
+      "Simulators and USB devices, up to 60 fps; iPhones on Wi-Fi (iOS 27+) in Screen Mirror"
      ]
     },
     {
