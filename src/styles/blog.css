@@ -25,5 +25,21 @@
 .prose blockquote { border-left: 3px solid var(--line); padding-left: 16px; color: var(--muted); }
 /* Wide tables scroll sideways on a phone rather than squeezing the page. */
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.9rem; margin: 20px 0; }
-.prose th, .prose td { padding: 7px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.prose th, .prose td { padding: 7px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+/* Cells wrap between words, never inside a number or a tool name. */
+.prose td code { white-space: nowrap; }
 .prose th { color: var(--muted); font-weight: 600; white-space: normal; vertical-align: bottom; }
+
+/* Diagrams drawn inline in a post, in the site's colours. */
+.prose .diagram { margin: 28px auto; max-width: 420px; }
+.prose .diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.prose .diagram figcaption { color: var(--muted); font-size: 0.9rem; text-align: center; margin-top: 10px; }
+.diagram text { font: 600 14px var(--font-body); fill: var(--ink); text-anchor: middle; }
+.diagram .d-mono { font: 400 12px var(--mono); fill: var(--muted); }
+.diagram .d-label { font-weight: 400; fill: var(--muted); }
+.diagram .d-red, .diagram .d-hot .d-mono { fill: var(--no); }
+.diagram .d-node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.diagram .d-hot rect { fill: var(--no-soft); stroke: var(--no); }
+.diagram path { fill: none; stroke-width: 2; }
+.diagram .d-ok { stroke: var(--muted); }
+.diagram .d-dead { stroke: var(--no); stroke-width: 2.5; stroke-dasharray: 7 6; }
