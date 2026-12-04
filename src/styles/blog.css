@@ -1,0 +1,45 @@
+/* `.blog.container` rather than `.blog`: see privacy.css. */
+.blog.container { max-width: 760px; padding-top: 48px; padding-bottom: 72px; }
+.blog h1 { margin-bottom: 12px; }
+.blog .lede, .blog .meta { color: var(--muted); }
+.blog .meta { font-size: 0.9rem; }
+.blog .back { font-size: 0.9rem; margin-bottom: 16px; }
+
+.post-list { list-style: none; margin-top: 36px; }
+.post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+.post-list h2 { font-size: 1.3rem; margin-bottom: 4px; }
+.post-list a:hover { text-decoration: none; }
+.post-list a:hover h2 { color: var(--accent); }
+.post-list .meta { margin-bottom: 8px; }
+
+.prose { margin-top: 32px; }
+.prose h2 { font-size: 1.3rem; margin: 40px 0 10px; }
+.prose h3 { font-size: 1.1rem; margin: 28px 0 8px; }
+.prose p, .prose li { line-height: 1.65; }
+.prose > * + * { margin-top: 14px; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li + li { margin-top: 6px; }
+.prose code { font: 0.88em var(--mono); background: var(--surface); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.prose pre { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; overflow-x: auto; }
+.prose pre code { background: none; padding: 0; }
+.prose blockquote { border-left: 3px solid var(--line); padding-left: 16px; color: var(--muted); }
+/* Wide tables scroll sideways on a phone rather than squeezing the page. */
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.9rem; margin: 20px 0; }
+.prose th, .prose td { padding: 7px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+/* Cells wrap between words, never inside a number or a tool name. */
+.prose td code { white-space: nowrap; }
+.prose th { color: var(--muted); font-weight: 600; white-space: normal; vertical-align: bottom; }
+
+/* Diagrams drawn inline in a post, in the site's colours. */
+.prose .diagram { margin: 28px auto; max-width: 420px; }
+.prose .diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.prose .diagram figcaption { color: var(--muted); font-size: 0.9rem; text-align: center; margin-top: 10px; }
+.diagram text { font: 600 14px var(--font-body); fill: var(--ink); text-anchor: middle; }
+.diagram .d-mono { font: 400 12px var(--mono); fill: var(--muted); }
+.diagram .d-label { font-weight: 400; fill: var(--muted); }
+.diagram .d-red, .diagram .d-hot .d-mono { fill: var(--no); }
+.diagram .d-node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.diagram .d-hot rect { fill: var(--no-soft); stroke: var(--no); }
+.diagram path { fill: none; stroke-width: 2; }
+.diagram .d-ok { stroke: var(--muted); }
+.diagram .d-dead { stroke: var(--no); stroke-width: 2.5; stroke-dasharray: 7 6; }

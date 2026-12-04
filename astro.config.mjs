@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
+  // Absolute URLs for the blog's RSS feed.
+  site: 'https://quern.dev',
   outDir: './dist',
   integrations: [
       starlight({

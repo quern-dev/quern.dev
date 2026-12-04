@@ -1,0 +1,25 @@
+---
+import Site from '../../layouts/Site.astro';
+import { posts, formatDate } from '../../lib/blog';
+import '../../styles/blog.css';
+
+const list = await posts();
+---
+<Site title="Blog — Quern" page="blog"
+      description="Notes from building Quern: what we measured, what broke, and how agents use it.">
+<div class="blog container">
+  <header>
+    <h1>Blog</h1>
+    <p class="lede">Notes from building Quern: what we measured, what broke, and how agents use it. <a href="/blog/rss.xml">RSS</a></p>
+  </header>
+  <ul class="post-list">
+    {list.map((post) => (
+      <li>
+        <a href={`/blog/${post.id}/`}><h2>{post.data.title}</h2></a>
+        <p class="meta"><time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time></p>
+        <p>{post.data.description}</p>
+      </li>
+    ))}
+  </ul>
+</div>
+</Site>
