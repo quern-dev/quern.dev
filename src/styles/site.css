@@ -36,6 +36,14 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--ink); text-wrap: bal
 .site-header-nav a:hover, .site-header-nav a[aria-current="page"] {
     color: var(--ink); background: var(--surface); text-decoration: none;
 }
+/* Four links and the logo only just fit at 390px; tighten them below that. */
+@media (max-width: 400px) {
+    .site-header-inner { padding: 0 16px; }
+    .site-header-nav { gap: 0; }
+    .site-header-nav a { padding: 7px 8px; }
+}
+/* At 320px the wordmark has to go; the Q mark still links home. */
+@media (max-width: 340px) { .site-header-logo span { display: none; } }
 
 .site-footer {
     border-top: 1px solid var(--line); padding: 32px 0; margin-top: 40px;
