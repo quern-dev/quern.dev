@@ -21,7 +21,7 @@ The agent never parses a trace. `start_profile` records the app with `xctrace re
 - **For memory:** what leaked, by type, and what the heap kept.
 - **For the newer templates** (SwiftUI, Swift Concurrency, Logging, File Activity, Data Persistence, Power Profiler): the first 20 rows of the details that matter, read with `xctrace show`. Each section includes the exact `query_profile` call that returns the rest.
 
-The code is the same every time, so the answer is too. On the article's point that a run that stops finding an issue might mean the issue was fixed, or might mean the agent looked somewhere else: with a fixed parser, an issue missing from the second summary really is gone.
+The code is the same every time, so the answer is too. The article points out that when a run stops finding an issue, the issue may have been fixed, or the agent may have looked somewhere else. With a fixed parser, the second cause is gone: a difference between two summaries comes from the recordings, not from where the agent happened to look. That still isn't proof of a fix. The summary keeps only the ten longest hangs, so a hang can drop out behind ten longer ones, and a recording that never reached the slow path won't show it. Confirming a fix still means recording the same steps again and asking `query_profile` for the rest.
 
 ## Keep the context small
 

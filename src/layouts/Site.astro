@@ -26,7 +26,7 @@ const { title, description, page } = Astro.props;
 <body>
 <header class="site-header">
     <div class="site-header-inner">
-        <a href="/" class="site-header-logo"><QMark size="1.75rem" /><span>Quern</span></a>
+        <a href="/" class="site-header-logo" aria-label="Quern home"><QMark size="1.75rem" /><span>Quern</span></a>
         <nav class="site-header-nav" aria-label="Site">
             <a href="/getting-started/installation-and-setup/">Docs</a>
             <a href="/compare/" aria-current={page === 'compare' ? 'page' : undefined}>Compare</a>
