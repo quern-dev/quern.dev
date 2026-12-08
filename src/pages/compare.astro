@@ -71,6 +71,14 @@ const PLAT_KEYS: Record<string, string[]> = { ios: ['sim', 'iphone'], android: [
 const quern = (f: any): Cell => (f.quern ?? [Y]) as Cell;
 let show: Record<string, boolean> = { ios: true, android: true };
 try { const saved = JSON.parse(localStorage.getItem('quern-compare-plat') || 'null'); if (saved && (saved.ios || saved.android)) show = saved; } catch {}
+// ?platform=ios or ?platform=android opens the page on one platform; it wins over the saved choice.
+const asked = new URLSearchParams(location.search).get('platform')?.toLowerCase();
+if (asked === 'ios' || asked === 'android') show = { ios: asked === 'ios', android: asked === 'android' };
+const syncQuery = () => {
+  const u = new URL(location.href);
+  if (show.ios && show.android) u.searchParams.delete('platform'); else u.searchParams.set('platform', show.ios ? 'ios' : 'android');
+  history.replaceState(history.state, '', u);
+};
 const featVisible = (f: any) => ((f.platforms as string[] | undefined) ?? ['ios', 'android']).some(pl => show[pl]);
 const supports = (p: typeof PRODUCTS[0], pl: string) => PLAT_KEYS[pl].some(k => (p.v[k] || [N])[0] !== N);
 
@@ -92,6 +100,7 @@ document.querySelectorAll<HTMLElement>('.toggle').forEach(t => t.addEventListene
   show[pl] = !show[pl];
   if (!show[pl] && !show[other]) show[other] = true;
   try { localStorage.setItem('quern-compare-plat', JSON.stringify(show)); } catch {}
+  syncQuery();
   render(current);
 }));
 const picker = $('picker');
