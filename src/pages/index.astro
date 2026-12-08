@@ -10,8 +10,8 @@ const allFeatures = data.groups.flatMap(g => g.features);
 const teaserFeatures = data.teaser.features.map(id => allFeatures.find(f => f.id === id)!);
 const teaserProducts = data.teaser.products.map(id => data.products.find(p => p.id === id)!);
 ---
-<Site title="Quern — Debug server for AI-assisted iOS & Android development"
-      description="A local debug server that gives AI coding agents live access to your iOS simulators, Android emulators, and physical devices — logs, network traffic, screenshots, and UI control."
+<Site title="Quern — Device server for AI-assisted iOS & Android development"
+      description="A local device server that gives AI coding agents live access to your iOS simulators, Android emulators, and physical devices — logs, network traffic, screenshots, and UI control."
       page="home">
 
 <section class="hero">
@@ -19,7 +19,7 @@ const teaserProducts = data.teaser.products.map(id => data.products.find(p => p.
         <QMark size="168px" label="Quern" class="logo-mark" />
         <p class="eyebrow">Open source &middot; macOS &middot; Apache 2.0</p>
         <h1>Eyes, ears, and hands for AI&#8209;assisted mobile development and&nbsp;test.</h1>
-        <p class="subtitle">A local debug server that gives AI coding agents live access to your iOS simulators, Android emulators, and physical devices &mdash; logs, network traffic, screenshots, and UI control. No cloud. No telemetry.</p>
+        <p class="subtitle">A local device server that gives AI coding agents live access to your iOS simulators, Android emulators, and physical devices &mdash; logs, network traffic, screenshots, and UI control. No cloud. No telemetry.</p>
         <div class="install-block">
             <code id="install-cmd">curl -fsSL https://quern.dev/install.sh | bash</code>
             <button class="copy-btn" onclick="copyInstall()" title="Copy to clipboard" id="copy-btn">&#x2398;</button>
