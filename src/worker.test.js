@@ -9,7 +9,12 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compareVersions, isUpdateAvailable, parseVersion } from "./worker.js";
+import worker, {
+  compareVersions,
+  isQuernClient,
+  isUpdateAvailable,
+  parseVersion,
+} from "./worker.js";
 
 test("compares the numeric parts", () => {
   assert.equal(compareVersions("0.13.2", "0.16.1"), -1);
@@ -238,4 +243,65 @@ test("endpoint: no refs at all answers no rather than guessing", async () => {
   const body = await ask("version=0.1.0&channel=stable", new Map());
   assert.equal(body.latest_sha, null);
   assert.equal(body.update_available, false);
+});
+
+// Who gets an answer. Facebook's link-preview crawler asked about 11,000 times
+// in late December 2026 and was counted as installs (quern.dev analytics).
+
+test("every agent a quern release sends is a client", () => {
+  for (const agent of [
+    "quern-update-check/1.0",
+    "quern-update/1.0",
+    "quern-release-verify/1.0",
+    "quern-update-check/1.0 (rehearsal)",
+  ]) {
+    assert.equal(isQuernClient(agent), true, agent);
+  }
+});
+
+test("crawlers, browsers and no agent at all are not", () => {
+  for (const agent of [
+    "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) meta-externalagent/1.1",
+    "curl/8.7.1",
+    "",
+    null,
+    "xquern-update-check/1.0",
+  ]) {
+    assert.equal(isQuernClient(agent), false, String(agent));
+  }
+});
+
+async function askAs(agent, query = "sha=REDACTED&version=0.21.0&channel=stable") {
+  const headers = agent === null ? {} : { "User-Agent": agent };
+  const request = new Request(`https://quern.dev/api/check-update?${query}`, { headers });
+  const lines = [];
+  const log = console.log;
+  console.log = (line) => lines.push(line);
+  try {
+    const response = await worker.fetch(request, {}).catch((error) => ({ error }));
+    return { response, lines };
+  } finally {
+    console.log = log;
+  }
+}
+
+test("a crawler gets the note, cacheable, and is logged as other", async () => {
+  const { response, lines } = await askAs("facebookexternalhit/1.1");
+  const body = await response.json();
+  assert.ok(body.note, "the note");
+  assert.equal(body.update_available, undefined, "no answer for a crawler");
+  assert.equal(response.headers.get("Cache-Control"), "public, max-age=86400");
+  assert.equal(response.headers.get("Vary"), "User-Agent");
+  assert.match(lines[0], / client=other /);
+  assert.match(lines[0], / ua="facebookexternalhit\/1\.1"$/);
+});
+
+test("a quern client still goes on to the real answer, logged as quern", async () => {
+  // Node has no `caches`, so the real handler throws when it looks up the
+  // refs: that error is the proof the request got past the crawler branch.
+  const { response, lines } = await askAs("quern-update-check/1.0");
+  assert.match(String(response.error), /caches/);
+  assert.match(lines[0], / client=quern /);
+  assert.doesNotMatch(lines[0], / ua=/);
 });
