@@ -290,13 +290,56 @@ async function getUid(request) {
     .join("");
 }
 
+// Every quern tool that asks this endpoint names itself `quern-<tool>/<n>`:
+// the update check (`quern-update-check/1.0`), the updater
+// (`quern-update/1.0`), release tooling (`quern-release-verify/1.0`), and some
+// with a short tag after them, as in `quern-update-check/1.0 (rehearsal)`.
+// Every release since the check began has sent one of these.
+export function isQuernClient(userAgent) {
+  return /^quern-[a-z-]+\/\d/.test(userAgent || "");
+}
+
+// Anything else asking -- in December 2026, Facebook's link-preview crawler
+// (`facebookexternalhit/1.1`) fetching check-update URLs someone posted, about
+// 11,000 times in ten days from 221 addresses -- gets this instead of an
+// answer. It is not counted as an install, costs no lookup, and may be kept
+// for a day, so a crawler that honours caching stops asking. `Vary` keeps a
+// cache in between from handing it to a quern client.
+export function otherAgentResponse() {
+  return new Response(
+    JSON.stringify({
+      note: "This is quern's update check, asked by quern itself. See https://quern.dev",
+    }),
+    {
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "public, max-age=86400",
+        Vary: "User-Agent",
+        "X-Robots-Tag": "noindex",
+        "Access-Control-Allow-Origin": "*",
+      },
+    },
+  );
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/check-update") {
       const uid = await getUid(request);
-      console.log(`[endpoint] /api/check-update sha=${url.searchParams.get("sha") || ""} channel=${url.searchParams.get("channel") || "stable"} uid=${uid}`);
+      const agent = request.headers.get("user-agent") || "";
+      const quern = isQuernClient(agent);
+      const cf = request.cf || {};
+      // `client=` and `asn=` let the analytics tell a quern install from a
+      // crawler without a field the plan's analytics hide; the agent itself
+      // is logged only when it is not quern's, to say who it was.
+      console.log(
+        `[endpoint] /api/check-update sha=${url.searchParams.get("sha") || ""} channel=${url.searchParams.get("channel") || "stable"} uid=${uid}` +
+          ` client=${quern ? "quern" : "other"} asn=${cf.asn ?? ""} colo=${cf.colo ?? ""}` +
+          (quern ? "" : ` ua=${JSON.stringify(agent.slice(0, 160))}`),
+      );
+      if (!quern) return otherAgentResponse();
       return handleCheckUpdate(request);
     }
 
